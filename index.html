@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src blob:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14264a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Voice Journal">
+<title>Voice Journal</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<noscript>Voice Journal needs JavaScript to record.</noscript>
+
+<main id="home">
+  <header class="top">
+    <h1 id="today"></h1>
+    <button id="open-backup" class="quiet" type="button">Backup</button>
+    <p id="today-status"></p>
+  </header>
+  <aside id="install" class="notice" hidden></aside>
+  <aside id="notice" class="notice" role="status" hidden></aside>
+  <input id="search" type="search" placeholder="Search titles and notes" aria-label="Search titles and notes" autocomplete="off" hidden>
+  <div id="log"></div>
+  <div class="dock"><button id="record" class="primary" type="button"><span class="dot" aria-hidden="true"></span>Record</button></div>
+</main>
+
+<section id="recording" aria-label="Recording" hidden>
+  <canvas id="live" aria-hidden="true"></canvas>
+  <div class="rec-info">
+    <p id="rec-day"></p>
+    <p id="rec-time" role="timer"></p>
+    <p id="rec-state" role="status"></p>
+  </div>
+  <div class="rec-actions">
+    <button id="pause" type="button">Pause</button>
+    <button id="stop" class="primary" type="button">Save entry</button>
+    <button id="discard" class="quiet" type="button">Discard</button>
+  </div>
+</section>
+
+<main id="entry" hidden>
+  <div class="bar">
+    <button id="back" class="quiet" type="button">Back</button>
+    <button id="delete" class="quiet danger" type="button">Delete</button>
+  </div>
+  <h1 id="entry-day"></h1>
+  <p id="entry-meta"></p>
+  <canvas id="entry-strand" aria-hidden="true"></canvas>
+  <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in recording">
+  <div class="play-row">
+    <button id="play" class="primary" type="button">Play</button>
+    <p id="play-time"></p>
+  </div>
+  <label for="title">Title</label>
+  <input id="title" type="text" maxlength="120" autocomplete="off">
+  <label for="notes">Notes</label>
+  <textarea id="notes" rows="5"></textarea>
+  <p id="save-state" role="status"></p>
+</main>
+
+<dialog id="backup" aria-labelledby="backup-h">
+  <h2 id="backup-h">Backup</h2>
+  <p>Your journal exists only on this phone. If you delete the app or lose the phone, it is gone unless you saved a backup.</p>
+  <p id="storage"></p>
+  <button id="make-backup" class="primary" type="button">Create backup</button>
+  <button id="save-backup" class="primary" type="button" hidden>Save backup file</button>
+  <p class="small">The backup is an ordinary, unencrypted zip of audio files and notes. Where you save it is up to you: "On My iPhone" keeps it off iCloud.</p>
+  <label class="file" for="restore">Restore from a backup</label>
+  <input id="restore" type="file" accept=".zip,application/zip">
+  <p id="backup-state" role="status"></p>
+  <button id="close-backup" class="quiet" type="button">Close</button>
+</dialog>
+
+<dialog id="confirm" aria-labelledby="confirm-text">
+  <p id="confirm-text"></p>
+  <div class="row"><button id="confirm-no" type="button">Keep it</button><button id="confirm-yes" class="danger" type="button"></button></div>
+</dialog>
+
+<audio id="audio" preload="auto" playsinline></audio>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
