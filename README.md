@@ -10,6 +10,8 @@ The host can see that a device downloaded the app, as with any website. It never
 
 ## Install
 
+The app is at https://kgreeley.github.io/Voice-Journal/ (the capitals matter).
+
 iPhone: open the address in Safari, tap Share, then Add to Home Screen. Open it from the Home Screen before recording, because the Safari tab and the installed app keep separate storage.
 
 Android: open the address in Chrome, then choose Install app from the menu.
@@ -22,4 +24,4 @@ Android: open the address in Chrome, then choose Install app from the menu.
 
 ## Develop
 
-No build step. Serve this folder over HTTPS, or on localhost. Bump `VERSION` in `sw.js` with every change, or installed phones keep the old files. Run the checks with `node tests/e2e.cjs` (needs Playwright).
+No build step. GitHub Pages publishes `main` from the repository root. Serve this folder over HTTPS, or on localhost. Bump `VERSION` in `sw.js` with every change, or installed phones keep the old files. Run the checks with `node tests/e2e.cjs` (needs Playwright).
